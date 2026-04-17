@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Pixels to Explanations</title>
+  <meta name="description" content="Project website for the paper 'From Pixels to Explanations: Interpretable Diabetic Retinopathy Grading with CNN-Transformer Ensembles, Visual Explainability and Vision-Language Models'." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <div class="brand">Pixels to Explanations</div>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#tables">Tables</a>
+        <a href="#figures">Figures</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Paper Website</p>
+        <h1>From Pixels to Explanations</h1>
+        <p class="subtitle">
+          Interpretable diabetic retinopathy grading with CNN-transformer ensembles,
+          visual explainability, and vision-language models.
+        </p>
+        <p class="authors">
+          Pir Bakhsh Khokhar, Carmine Gravino, Fabio Palomba,<br>
+          Sule Yildirim Yayilgan, and Sarang Shaikh
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="Revised_Manuscript.pdf" target="_blank" rel="noopener">Read Paper</a>
+          <a class="button secondary" href="#tables">See Full Results</a>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-card">
+            <span class="meta-label">Task</span>
+            <strong>5-class DR grading</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Dataset</span>
+            <strong>APTOS 2019</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Best Ensemble</span>
+            <strong>Weighted soft voting</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Primary Metric</span>
+            <strong>QWK = 0.9337 ± 0.0172</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>At a glance</h2>
+        <ul>
+          <li>Benchmarks six CNN and transformer backbones under a unified protocol.</li>
+          <li>Compares hard voting, weighted soft voting, stacking, and hybrid class-level fusion.</li>
+          <li>Combines Grad-CAM++ overlays with VLM-generated textual rationales.</li>
+          <li>Reports complete result tables and manuscript figures directly on the website.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="abstract" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">Abstract</p>
+        <h2>Overview</h2>
+      </div>
+      <div class="card prose">
+        <p>
+          This study addresses a central challenge in diabetic retinopathy screening: achieving strong grading performance while also making predictions clinically interpretable.
+          The paper evaluates six representative CNN and transformer backbones on APTOS 2019 using stratified five-fold cross-validation, then studies multiple ensemble strategies including hard voting, weighted soft voting, stacking, and a hybrid class-level fusion scheme.
+        </p>
+        <p>
+          For explainability, the pipeline combines Grad-CAM++ visual attribution maps with short vision-language model rationales conditioned on the fundus image and classifier outputs.
+          The strongest single backbones are ResNet-50 and ConvNeXt-Tiny, and the most consistent ensemble is weighted soft voting.
+          Explanation quality is evaluated quantitatively through semantic similarity, image-text alignment, and coverage of clinically relevant retinal descriptors.
+        </p>
+      </div>
+    </section>
+
+    <section id="method" class="section alt-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2>Pipeline</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-number">1</div>
+            <div>
+              <h3>Backbone benchmarking</h3>
+              <p>
+                Six architectures are trained under the same preprocessing, augmentation, and cross-validation protocol to isolate the effect of model family on ordinal DR grading.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-number">2</div>
+            <div>
+              <h3>Ensemble comparison</h3>
+              <p>
+                The study evaluates hard voting, weighted soft voting, stacking, and hybrid class-level fusion to test whether complementary models reduce grade-specific failure modes.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-number">3</div>
+            <div>
+              <h3>Multimodal explainability</h3>
+              <p>
+                Grad-CAM++ highlights coarse evidence regions, while VLMs generate short clinician-oriented rationales using the fundus image, predicted grade, and class probabilities.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-number">4</div>
+            <div>
+              <h3>Explanation scoring</h3>
+              <p>
+                Generated text is evaluated with BERTScore for semantic fidelity, CLIPScore for image-text alignment, and a coverage metric for inclusion of clinically relevant descriptors.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">Experimental Setting</p>
+        <h2>What was evaluated</h2>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>Dataset and protocol</h3>
+          <p>APTOS 2019 with 3,662 labeled fundus images and five ordinal grades: No DR, Mild, Moderate, Severe, and Proliferative DR.</p>
+          <p>Evaluation uses stratified 5-fold cross-validation with fold-wise checkpoint selection and aggregated mean ± standard deviation across folds.</p>
+        </div>
+        <div class="card">
+          <h3>Backbones</h3>
+          <p>ResNet-50, DenseNet-121, EfficientNet-B3, ConvNeXt-Tiny, DeiT-Small, and Swin Transformer.</p>
+          <p>All models share the same preprocessing, augmentation, optimization objective, and evaluation protocol for controlled comparison.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section alt-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Results</p>
+          <h2>Key findings</h2>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value">0.919</span>
+            <span class="stat-label">Best single-model QWK<br>ResNet-50</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">0.914</span>
+            <span class="stat-label">ConvNeXt-Tiny QWK</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">0.9337</span>
+            <span class="stat-label">Weighted soft voting QWK</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">0.700</span>
+            <span class="stat-label">Best coverage<br>llava-med-v1.5-mistral-7b</span>
+          </div>
+        </div>
+
+        <div class="grid three insight-grid">
+          <div class="card insight-card">
+            <h3>RQ1</h3>
+            <p>Modern CNN backbones provided the strongest single-model baselines, with ResNet-50 and ConvNeXt-Tiny offering the best standalone performance.</p>
+          </div>
+          <div class="card insight-card">
+            <h3>RQ2</h3>
+            <p>Ensembling improved ordinal agreement, and weighted soft voting delivered the most consistent fold-wise gains.</p>
+          </div>
+          <div class="card insight-card">
+            <h3>RQ3</h3>
+            <p>The multimodal explanation pipeline produced plausible Grad-CAM++ localizations and grade-consistent VLM rationales, with a trade-off between semantic similarity and clinical coverage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tables" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">Complete Results</p>
+        <h2>All result tables</h2>
+      </div>
+
+      <div class="results-stack">
+        <article class="card result-block">
+          <div class="result-head">
+            <div>
+              <span class="result-tag">Table 1</span>
+              <h3>Single-backbone performance under five-fold cross-validation</h3>
+            </div>
+            <p class="result-summary">ResNet-50 and ConvNeXt-Tiny are the strongest standalone models.</p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Backbone</th>
+                  <th>Macro-F1</th>
+                  <th>Weighted-F1</th>
+                  <th>QWK</th>
+                  <th>Macro-AUC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ResNet-50</td><td>0.728 ± 0.063</td><td>0.858 ± 0.030</td><td><strong>0.919 ± 0.014</strong></td><td><strong>0.962 ± 0.011</strong></td></tr>
+                <tr><td>ConvNeXt-Tiny</td><td><strong>0.732 ± 0.045</strong></td><td>0.848 ± 0.015</td><td>0.914 ± 0.026</td><td>0.956 ± 0.012</td></tr>
+                <tr><td>Swin Transformer</td><td>0.705 ± 0.056</td><td>0.835 ± 0.017</td><td>0.916 ± 0.006</td><td>0.954 ± 0.009</td></tr>
+                <tr><td>DeiT-Small</td><td>0.697 ± 0.073</td><td>0.823 ± 0.031</td><td>0.901 ± 0.032</td><td>0.949 ± 0.010</td></tr>
+                <tr><td>EfficientNet-B3</td><td>0.624 ± 0.030</td><td>0.778 ± 0.014</td><td>0.841 ± 0.035</td><td>0.928 ± 0.007</td></tr>
+                <tr><td>DenseNet-121</td><td>0.614 ± 0.091</td><td>0.769 ± 0.046</td><td>0.821 ± 0.055</td><td>0.924 ± 0.025</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="grid two">
+          <article class="card result-block">
+            <div class="result-head compact">
+              <div>
+                <span class="result-tag">Table 2</span>
+                <h3>QWK summary across five folds</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>QWK (mean ± SD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hard voting</td><td>0.9255 ± 0.0226</td></tr>
+                  <tr><td>Weighted soft voting</td><td><strong>0.9337 ± 0.0172</strong></td></tr>
+                  <tr><td>Stacking</td><td>0.9256 ± 0.0211</td></tr>
+                  <tr><td>Hybrid (class-level)</td><td>0.9282 ± 0.0242</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card result-block">
+            <div class="result-head compact">
+              <div>
+                <span class="result-tag">Table 3</span>
+                <h3>Fold-wise QWK for ensemble methods</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fold</th>
+                    <th>Hard voting</th>
+                    <th>Soft voting</th>
+                    <th>Stacking</th>
+                    <th>Hybrid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0.908</td><td>0.926</td><td>0.915</td><td>0.924</td></tr>
+                  <tr><td>1</td><td>0.907</td><td>0.919</td><td>0.911</td><td>0.935</td></tr>
+                  <tr><td>2</td><td>0.924</td><td>0.935</td><td>0.931</td><td>0.924</td></tr>
+                  <tr><td>3</td><td>0.925</td><td>0.926</td><td>0.910</td><td>0.896</td></tr>
+                  <tr><td>4</td><td>0.963</td><td>0.963</td><td>0.960</td><td>0.963</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two">
+          <article class="card result-block">
+            <div class="result-head compact">
+              <div>
+                <span class="result-tag">Table 4</span>
+                <h3>Paired statistical comparison of QWK</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Comparison</th>
+                    <th>Mean ΔQWK</th>
+                    <th>95% CI</th>
+                    <th>Wilcoxon p / Holm p</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hybrid vs Hard vote</td><td>+0.003</td><td>[-0.015, 0.017]</td><td>1.000 / 1.000</td></tr>
+                  <tr><td>Hybrid vs Soft vote</td><td>-0.006</td><td>[-0.019, 0.007]</td><td>0.625 / 1.000</td></tr>
+                  <tr><td>Hybrid vs Stacking</td><td>+0.003</td><td>[-0.009, 0.014]</td><td>0.813 / 1.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card result-block">
+            <div class="result-head compact">
+              <div>
+                <span class="result-tag">Table 5</span>
+                <h3>Class-wise performance of weighted soft voting</h3>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0 (No DR)</td><td>0.983 ± 0.012</td><td>0.997 ± 0.008</td><td>0.990 ± 0.007</td></tr>
+                  <tr><td>1 (Mild)</td><td>0.834 ± 0.104</td><td>0.683 ± 0.149</td><td>0.740 ± 0.085</td></tr>
+                  <tr><td>2 (Moderate)</td><td>0.783 ± 0.033</td><td>0.883 ± 0.044</td><td>0.829 ± 0.023</td></tr>
+                  <tr><td>3 (Severe)</td><td>0.720 ± 0.228</td><td>0.467 ± 0.217</td><td>0.530 ± 0.203</td></tr>
+                  <tr><td>4 (Proliferative)</td><td>0.832 ± 0.159</td><td>0.696 ± 0.213</td><td>0.739 ± 0.133</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <article class="card result-block">
+          <div class="result-head">
+            <div>
+              <span class="result-tag">Table 6</span>
+              <h3>Quantitative comparison of textual explanation quality</h3>
+            </div>
+            <p class="result-summary">The biomedical VLM improves coverage, while the lighter LLaVA variant scores higher on BERTScore.</p>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>VLM</th>
+                  <th>Acc.</th>
+                  <th>Macro-F1</th>
+                  <th>Kappa</th>
+                  <th>AUC</th>
+                  <th>BERTScore</th>
+                  <th>Coverage</th>
+                  <th>CLIPScore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>llava-med-v1.5-mistral-7b</td>
+                  <td>0.844</td>
+                  <td>0.685</td>
+                  <td>0.752</td>
+                  <td>0.950</td>
+                  <td>0.048</td>
+                  <td><strong>0.700</strong></td>
+                  <td><strong>0.344</strong></td>
+                </tr>
+                <tr>
+                  <td>llava-hf/llava-1.5-1b-hf</td>
+                  <td>0.844</td>
+                  <td>0.685</td>
+                  <td>0.752</td>
+                  <td>0.950</td>
+                  <td><strong>0.072</strong></td>
+                  <td>0.602</td>
+                  <td>0.340</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="figures" class="section alt-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Figures</p>
+          <h2>Manuscript figures and visual results</h2>
+        </div>
+
+        <div class="figure-grid two-up">
+          <figure class="card figure-card">
+            <img src="assets/figure1_distribution.png" alt="Distribution of DR grades in APTOS 2019" />
+            <figcaption>
+              <strong>Figure 1.</strong> Distribution of DR grades (0-4) in APTOS 2019. The imbalance across severity levels motivates imbalance-aware training and complementary metrics such as macro-F1 and QWK.
+            </figcaption>
+          </figure>
+
+          <figure class="card figure-card">
+            <img src="assets/figure2_confusion_matrix.png" alt="Confusion matrix for ResNet-50 on five-class DR grading" />
+            <figcaption>
+              <strong>Figure 2.</strong> Confusion matrix for the best-performing single backbone, ResNet-50. Most errors occur between adjacent grades rather than distant stages.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid three-up">
+          <figure class="card figure-card">
+            <img src="assets/figure3_no_dr_tripanel.png" alt="Tripanel example for Class 0 No DR" />
+            <figcaption>
+              <strong>Figure 3.</strong> Tripanel example for Class 0 (No DR): original image, Grad-CAM++ overlay, and VLM explanation.
+            </figcaption>
+          </figure>
+
+          <figure class="card figure-card">
+            <img src="assets/figure4_moderate_tripanel.png" alt="Tripanel example for Class 2 Moderate DR" />
+            <figcaption>
+              <strong>Figure 4.</strong> Tripanel example for Class 2 (Moderate DR): original image, Grad-CAM++ overlay, and VLM explanation.
+            </figcaption>
+          </figure>
+
+          <figure class="card figure-card">
+            <img src="assets/figure5_severe_tripanel.png" alt="Tripanel example for Class 3 Severe DR" />
+            <figcaption>
+              <strong>Figure 5.</strong> Tripanel example for Class 3 (Severe DR): original image, Grad-CAM++ overlay, and VLM explanation.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid single-up">
+          <figure class="card figure-card wide-figure">
+            <img src="assets/figure6_proliferative_tripanel.png" alt="Tripanel example for Class 4 Proliferative DR" />
+            <figcaption>
+              <strong>Figure 6.</strong> Tripanel example for Class 4 (Proliferative DR): original image, Grad-CAM++ overlay, and VLM explanation. The qualitative examples show how the pipeline pairs coarse visual evidence with concise clinical rationale.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">Authors</p>
+        <h2>Research team</h2>
+      </div>
+      <div class="grid authors-grid">
+        <div class="card author-card"><h3>Pir Bakhsh Khokhar</h3><p>Department of Informatics, University of Salerno</p></div>
+        <div class="card author-card"><h3>Carmine Gravino</h3><p>Department of Informatics, University of Salerno</p></div>
+        <div class="card author-card"><h3>Fabio Palomba</h3><p>Department of Informatics, University of Salerno</p></div>
+        <div class="card author-card"><h3>Sule Yildirim Yayilgan</h3><p>Department of Information Security and Communication Technology, NTNU</p></div>
+        <div class="card author-card"><h3>Sarang Shaikh</h3><p>Department of Information Security and Communication Technology, NTNU</p></div>
+      </div>
+    </section>
+
+    <section id="citation" class="section alt-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2>Use this BibTeX</h2>
+        </div>
+        <div class="card">
+          <pre id="bibtex">@article{khokhar2026pixels,
+  title   = {From Pixels to Explanations: Interpretable Diabetic Retinopathy Grading with CNN-Transformer Ensembles, Visual Explainability and Vision-Language Models},
+  author  = {Khokhar, Pir Bakhsh and Gravino, Carmine and Palomba, Fabio and Yayilgan, Sule Yildirim and Shaikh, Sarang},
+  journal = {Preprint},
+  year    = {2026}
+}</pre>
+          <button id="copyBtn" class="button primary small">Copy BibTeX</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>Project website for the paper <em>From Pixels to Explanations</em>.</p>
+      <p><a href="Revised_Manuscript.pdf" target="_blank" rel="noopener">PDF</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
